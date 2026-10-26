@@ -10,6 +10,7 @@
 - [Toolchain](toolchain.md): configure the pinned development environment.
 - [Lifecycle](lifecycle.md) and [KOS boundary](kos-backend.md): ownership and hardware-facing calls.
 - [Measurement](measurement.md): distinguish structural costs from measured results.
+- [SH4ZAM transforms and PVR benchmarks](sh4zam.md): advanced examples 14 and 15, pinned kos-port evidence, Flycast methodology, and hardware limits.
 
 Start with a topic in the lesson index; example numbers do not require completing
 unrelated PVR lessons before studying input. See the [project README](../README.md)

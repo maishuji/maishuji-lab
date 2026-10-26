@@ -48,7 +48,10 @@ Explore [textured meshes](textured-3d.md), [terrain](heightmapped-terrain.md),
 [model loading](model-loader.md), [multiple textures](multi-texture.md),
 [tile workload](tile-workload.md), [frustum culling](frustum-culling.md),
 [dynamic lighting](dynamic-lighting.md), [streaming audio](streaming-audio.md),
-and [multilingual text](advanced-text.md).
+and [multilingual text](advanced-text.md). The [SH4ZAM transform lesson](sh4zam.md)
+adds advanced examples 14 and 15 for equivalent CPU transform paths and
+separated PVR phase measurements; both are validated in Flycast, not on
+physical hardware.
 
 ## Evidence levels
 

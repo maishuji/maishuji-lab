@@ -117,6 +117,18 @@ Triangle-strip(pvr):
 Polygon-header(pvr):
 	Describes the PVR list and rendering state that precede a primitive's vertex packets.
 
+SH4ZAM(math):
+	Provides SH-4-optimized scalar, vector, matrix, and XMTRX/FTRV operations through the pinned kos-port.
+
+XMTRX(sh4):
+	Holds the SH-4 active 4x4 matrix state used by FTRV vector transformations.
+
+FTRV(sh4):
+	Transforms a vector by the matrix currently loaded in the SH-4 XMTRX state.
+
+PVR-wait(pvr):
+	Waits for PVR readiness or render completion and must remain separate from CPU transform timing.
+
 
 ARGB4444(texture):
 	Means four-bit "Alpha, Red, Green, Blue" channels and stores them in one 16-bit PVR texel.

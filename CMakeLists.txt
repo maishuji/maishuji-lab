@@ -338,6 +338,11 @@ else()
     target_link_libraries(maishuji-dynamic-lighting-tests PRIVATE maishuji)
     maishuji_use_car_assets(maishuji-dynamic-lighting-tests)
 
+    add_executable(maishuji-sh4zam-transform-tests
+        tests/host/sh4zam_transform_tests.cpp)
+    target_include_directories(maishuji-sh4zam-transform-tests PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}/advanced_examples")
+
     enable_testing()
     add_test(NAME lifecycle COMMAND maishuji-host-tests)
     add_test(NAME input COMMAND maishuji-input-tests)
@@ -345,6 +350,7 @@ else()
     add_test(NAME aica-tone COMMAND maishuji-aica-tone-tests)
     add_test(NAME streaming-audio-state COMMAND maishuji-streaming-audio-state-tests)
     add_test(NAME dynamic-lighting COMMAND maishuji-dynamic-lighting-tests)
+    add_test(NAME sh4zam-transform COMMAND maishuji-sh4zam-transform-tests)
     add_test(NAME car-assets COMMAND "${Python3_EXECUTABLE}" -B -m unittest
         discover -s tests -p test_2cv_assets.py -v)
     add_test(NAME dynamic-lighting-frame-checker COMMAND "${Python3_EXECUTABLE}" -B

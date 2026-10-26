@@ -126,8 +126,11 @@ XMTRX(sh4):
 FTRV(sh4):
 	Transforms a vector by the matrix currently loaded in the SH-4 XMTRX state.
 
-PVR-wait(pvr):
-	Waits for PVR readiness or render completion and must remain separate from CPU transform timing.
+pvr_wait_ready(pvr):
+	Waits until the PVR can accept the next scene before submission begins.
+
+pvr_wait_render_done(pvr):
+	Waits until the PVR has completed rendering the submitted scene.
 
 
 ARGB4444(texture):

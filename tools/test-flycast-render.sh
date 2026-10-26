@@ -100,6 +100,7 @@ stable_samples=${FLYCAST_STABLE_SAMPLES:-3}
 capture_timeout=${FLYCAST_CAPTURE_TIMEOUT:-5}
 require_runtime_markers=${FLYCAST_REQUIRE_RUNTIME_MARKERS:-0}
 required_runtime_marker=${FLYCAST_REQUIRED_RUNTIME_MARKER:-}
+runtime_report_prefix=${FLYCAST_RUNTIME_REPORT_PREFIX:-}
 for timeout_value in "$start_timeout" "$render_timeout"; do
     [[ "$timeout_value" =~ ^[1-9][0-9]*$ ]] || {
         echo "Flycast timeouts must be positive whole seconds." >&2
@@ -240,6 +241,10 @@ complete_success() {
     fi
     if [[ -n "$required_runtime_marker" ]]; then
         echo "Required runtime marker: passed"
+    fi
+    if [[ -n "$runtime_report_prefix" ]]; then
+        echo "Runtime report:"
+        grep -F -- "$runtime_report_prefix" "$log_file"
     fi
     echo "Capture: $capture_path"
     exit 0

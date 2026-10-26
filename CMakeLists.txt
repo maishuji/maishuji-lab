@@ -234,9 +234,12 @@ if(CMAKE_SYSTEM_NAME STREQUAL "dreamcast")
 
     add_executable(maishuji-sh4zam-compatibility
         advanced_examples/sh4zam-compatibility.cpp)
-    target_link_libraries(maishuji-sh4zam-compatibility PRIVATE maishuji sh4zam)
-    target_compile_options(maishuji-sh4zam-compatibility PRIVATE
-        -fno-exceptions -fno-rtti)
+    add_executable(maishuji-sh4zam-transform-benchmark
+        advanced_examples/sh4zam-transform-benchmark.cpp)
+    foreach(target maishuji-sh4zam-compatibility maishuji-sh4zam-transform-benchmark)
+        target_link_libraries(${target} PRIVATE maishuji sh4zam)
+        target_compile_options(${target} PRIVATE -fno-exceptions -fno-rtti)
+    endforeach()
 
     add_executable(maishuji-dynamic-lighting
         advanced_examples/11-dynamic-lighting.cpp)
@@ -274,6 +277,7 @@ if(CMAKE_SYSTEM_NAME STREQUAL "dreamcast")
     maishuji_enable_link_map(maishuji-pvr-tile-workload)
     maishuji_enable_link_map(maishuji-frustum-culling)
     maishuji_enable_link_map(maishuji-sh4zam-compatibility)
+    maishuji_enable_link_map(maishuji-sh4zam-transform-benchmark)
     maishuji_enable_link_map(maishuji-dynamic-lighting)
     maishuji_enable_link_map(maishuji-controller-state)
     maishuji_enable_link_map(maishuji-controller-state-scripted)

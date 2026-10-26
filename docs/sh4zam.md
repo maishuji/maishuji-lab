@@ -48,23 +48,24 @@ make check-toolchain
 A different KOS, kos-ports, compiler, SH4ZAM version, build mode, emulator
 configuration, or clock source produces a different experiment.
 
-## Milestone map
+## How the examples differ
 
-The milestones separate correctness, rendering, timing, and hardware evidence:
+The examples separate correctness, rendering, timing, and hardware evidence:
 
-- **M2** is a CPU transform microbenchmark with three batch sizes and repeated
+- the CPU transform microbenchmark uses three batch sizes and repeated
   transforms;
-- **M4 / advanced example 14** renders equivalent scalar and SH4ZAM transform
-  paths through one PVR submission flow;
-- **M5 / advanced example 15** measures one 256-vertex fixture per path while
-  separating transform, PVR readiness, submission, and render-completion waits;
-- **M7** repeats the bounded protocol on a physical Dreamcast. It is not covered
-  by Flycast results.
+- advanced example 14 renders equivalent scalar and SH4ZAM transform paths
+  through one PVR submission flow;
+- advanced example 15 measures one 256-vertex fixture per path while separating
+  transform, PVR readiness, submission, and render-completion waits;
+- a future physical-Dreamcast run will repeat the bounded protocol. It is not
+  covered by Flycast results.
 
-M2 and M5 intentionally answer different questions, so their timings must not
-be compared as if they used the same sampling protocol.
+The CPU microbenchmark and the PVR phase benchmark intentionally answer different
+questions, so their timings must not be compared as if they used the same
+sampling protocol.
 
-## Advanced example 14 (M4): equivalent PVR paths
+## Advanced example 14: equivalent PVR paths
 
 Source: [`advanced_examples/14-sh4zam-transforms.cpp`](../advanced_examples/14-sh4zam-transforms.cpp).
 
@@ -89,13 +90,13 @@ make flycast-sh4zam-transforms DC_BUILD_DIR=build-dreamcast-sh4zam-release
 The frame checker proves that both colored groups and the explanatory label are
 visible. It does not prove SH-4 cycle counts or real-console performance.
 
-## Advanced example 15 (M5): separated PVR benchmark
+## Advanced example 15: separated PVR benchmark
 
 Source: [`advanced_examples/15-sh4zam-pvr-benchmark.cpp`](../advanced_examples/15-sh4zam-pvr-benchmark.cpp).
 
-This example reuses M2's 256-vertex fixture and transform paths, not M2's full
-multi-batch, repeated-transform sampling protocol. It adds direct PVR phase
-boundaries. Each raw line reports:
+This example reuses the CPU microbenchmark's 256-vertex fixture and transform
+paths, not its full multi-batch, repeated-transform sampling protocol. It adds
+direct PVR phase boundaries. Each raw line reports:
 
 | Field | Meaning |
 | --- | --- |
@@ -174,21 +175,20 @@ uncontrolled optimization bundle from being presented as a SH4ZAM result.
 
 | Evidence | Current status |
 | --- | --- |
-| Portable matrix conventions and deterministic fixtures | M3 complete; host tests pass |
-| SH4ZAM compile/link/version agreement | M1 complete; Debug/Release and Flycast pass |
-| CPU transform comparison | M2 complete; Flycast diagnostic rounds pass |
-| Equivalent PVR scene | M4 complete; Flycast frame checker passes |
-| Separated transform/PVR phase benchmark | M5 complete; Flycast diagnostic rounds pass |
-| User-facing guide, navigation, and release checks | M6 complete |
-| Physical Dreamcast timing and serial evidence | M7 not started |
+| Portable matrix conventions and deterministic fixtures | Host tests pass |
+| SH4ZAM compile/link/version agreement | Debug/Release builds and Flycast pass |
+| CPU transform comparison | Flycast diagnostic rounds pass |
+| Equivalent PVR scene | Flycast frame checker passes |
+| Separated transform/PVR phase benchmark | Flycast diagnostic rounds pass |
+| User-facing guide, navigation, and release checks | Complete |
+| Physical Dreamcast timing and serial evidence | Not performed |
 
-M6 closed after the complete host regression suite, pinned Debug and Release
-Dreamcast builds, both SH4ZAM Flycast checks, relative-link validation,
-documented-target dry-runs, and an independent readability/accuracy review all
-passed. Review findings were corrected by retaining raw M5 samples, naming the
-clock source, clarifying source-vs-binary licensing language, distinguishing the
-M2/M4/M5 protocols, and separating the two PVR waits in the glossary.
+The release checks included the complete host regression suite, pinned Debug and
+Release Dreamcast builds, both SH4ZAM Flycast checks, relative-link validation,
+documented-target dry-runs, and an independent readability and accuracy review.
+The guide retains the raw PVR benchmark samples and clock source, distinguishes
+the two benchmark protocols, and separates the two PVR waits in the glossary.
 
-M7 still requires a real Dreamcast, a known loader/debug path, and a separate
-record of the console setup. No physical hardware was used for M6, and M7 may
-not be inferred from Flycast.
+Physical validation still requires a real Dreamcast, a known loader/debug path,
+and a separate record of the console setup. No physical hardware was used, and
+hardware behavior must not be inferred from Flycast.

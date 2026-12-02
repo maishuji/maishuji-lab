@@ -38,7 +38,7 @@ You can forward Make variables to the container, for example `make in-container 
 See [docs/lifecycle.md](docs/lifecycle.md) for the lifecycle mapping and ownership rules, [docs/primitives.md](docs/primitives.md) for colored geometry, [docs/textures.md](docs/textures.md) for texture memory and uploads, [docs/pixel-art.md](docs/pixel-art.md) for logical pixel coordinates, [docs/spatial-math.md](docs/spatial-math.md) for transforms and cameras, [docs/meshes.md](docs/meshes.md) for indexed projection, [docs/textured-3d.md](docs/textured-3d.md) for the textured 3D lesson, [docs/heightmapped-terrain.md](docs/heightmapped-terrain.md) for the heightmapped terrain lesson, [docs/terrain-walk.md](docs/terrain-walk.md) for controller movement and height sampling, [docs/mipmap-texture.md](docs/mipmap-texture.md) for mipmap allocation and filtering, [docs/basic-3d.md](docs/basic-3d.md) for the 3D example, [docs/fog.md](docs/fog.md) for camera-space linear fog, [docs/text.md](docs/text.md) for BIOS-font text as a PVR texture, [docs/particles.md](docs/particles.md) for repeated textured submissions and packet budgets, [docs/budgets.md](docs/budgets.md) for the mixed-list packet budget lesson, [docs/advanced-text.md](docs/advanced-text.md) for the multilingual atlas example, and [docs/measurement.md](docs/measurement.md) for the raw-versus-wrapper cost comparison.
 See [docs/multi-texture.md](docs/multi-texture.md) for the two-texture submission lesson and [docs/tile-workload.md](docs/tile-workload.md) for the PVR tile-coverage comparison.
 See [docs/lighting.md](docs/lighting.md) for the offset-color lighting lesson and its KOS polygon-header mapping.
-See [docs/frustum-culling.md](docs/frustum-culling.md) for the advanced object-level frustum-culling example, fixed camera diagram, and CPU/PVR cost boundary.
+See [docs/frustum-culling.md](docs/frustum-culling.md) for the advanced object-level frustum-culling example, fixed camera diagram, and CPU/PVR cost boundary. See [docs/sh4zam.md](docs/sh4zam.md) for advanced examples 14 and 15: SH4ZAM transform equivalence, separated PVR phase measurements, pinned versions, and Flycast-only evidence.
 See [docs/model-loader.md](docs/model-loader.md) for both the satellite and the larger static human DCM1 model lessons.
 See [docs/dynamic-lighting.md](docs/dynamic-lighting.md) for advanced example 11: an original 2CV-inspired car, CPU-computed dynamic lighting, and a rotating planar ground shadow. Its build and visual validation are pending.
 
@@ -61,7 +61,17 @@ to distinguish held, pressed, and released buttons. [Analog input](docs/analog-i
 compares raw values with explicit normalization and radial dead zones. The
 [physical-port dashboard](docs/controller-ports.md) distinguishes A–D slots.
 The [input-driven camera](docs/input-driven-camera.md) combines these foundations
-in an advanced 3D lesson.
+in an advanced 3D lesson. The [fixed-step timing lesson](docs/fixed-step.md)
+separates elapsed time, bounded simulation updates and rendering. For the
+peripheral roadmap, see the [staged lesson plan](docs/next-lessons.md), the
+standalone [AICA sound lesson](docs/aica-sound.md), the advanced
+[Ogg Vorbis streaming lesson](docs/streaming-audio.md), and the
+[VMU LCD testing assessment](docs/vmu-lcd-testability.md).
+
+Build the advanced compressed-audio lesson with
+`make in-container TARGET=dreamcast-streaming-audio-cdi`; its guide explains
+why Ogg Vorbis is decoded on the SH-4 before PCM reaches the AICA and why an
+automated Flycast dashboard cannot prove audibility.
 
 The animated CDI is `build-dreamcast/maishuji-dynamic-lighting.cdi`.
 The animated lesson auto-rotates the light and exits after about 10 seconds

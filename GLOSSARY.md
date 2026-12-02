@@ -33,6 +33,30 @@ OPB(pvr):
 G2(bus):
 	Connects the SH-4 system bus to Dreamcast peripherals such as the PVR and AICA.
 
+AICA(audio):
+	Executes the Dreamcast sound program and plays samples from its dedicated sound memory.
+
+Fixed-step(timing):
+	Advances simulation in constant-duration updates independently of variable rendering intervals.
+
+Catch-up(timing):
+	Runs bounded fixed updates after elapsed time accumulates, discarding and counting excess whole steps.
+
+PCM(audio):
+	Stores sampled audio values that an AICA sound effect can play after loading.
+
+Vorbis(audio):
+	Compresses audio inside an Ogg container for SH-4 decoding before PCM playback.
+
+Audio-streaming(audio):
+	Feeds decoded PCM blocks over time instead of loading the complete waveform as one sound effect.
+
+Underrun(audio):
+	Occurs when decoded PCM does not reach the playback buffer before the AICA needs it.
+
+VMU(maple):
+	Attaches a memory card, monochrome LCD and other features to a Dreamcast controller subslot.
+
 SH-4(cpu):
 	Means "SuperH-4" and executes the game and rendering code on the Dreamcast's 32-bit RISC processor.
 
@@ -92,6 +116,21 @@ Triangle-strip(pvr):
 
 Polygon-header(pvr):
 	Describes the PVR list and rendering state that precede a primitive's vertex packets.
+
+SH4ZAM(math):
+	Provides SH-4-optimized scalar, vector, matrix, and XMTRX/FTRV operations through the pinned kos-port.
+
+XMTRX(sh4):
+	Holds the SH-4 active 4x4 matrix state used by FTRV vector transformations.
+
+FTRV(sh4):
+	Transforms a vector by the matrix currently loaded in the SH-4 XMTRX state.
+
+pvr_wait_ready(pvr):
+	Waits until the PVR can accept the next scene before submission begins.
+
+pvr_wait_render_done(pvr):
+	Waits until the PVR has completed rendering the submitted scene.
 
 
 ARGB4444(texture):

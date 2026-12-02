@@ -36,6 +36,8 @@ function(maishuji_use_car_assets target)
 endfunction()
 
 if(CMAKE_SYSTEM_NAME STREQUAL "dreamcast")
+    include("${KOS_BASE}/utils/cmake/kallistios.cmake")
+
     add_library(maishuji STATIC
         src/pvr.cpp
         src/input.cpp
@@ -201,6 +203,49 @@ if(CMAKE_SYSTEM_NAME STREQUAL "dreamcast")
         target_compile_options(${target} PRIVATE -fno-exceptions -fno-rtti)
     endforeach()
 
+    add_executable(maishuji-fixed-step examples/15-fixed-step.cpp)
+    add_executable(maishuji-fixed-step-scripted examples/15-fixed-step.cpp)
+    target_compile_definitions(maishuji-fixed-step-scripted PRIVATE MAISHUJI_TIME_SCRIPTED=1)
+    foreach(target maishuji-fixed-step maishuji-fixed-step-scripted)
+        target_link_libraries(${target} PRIVATE maishuji)
+        target_compile_options(${target} PRIVATE -fno-exceptions -fno-rtti)
+    endforeach()
+
+    add_executable(maishuji-aica-sound examples/16-aica-sound.cpp)
+    target_compile_options(maishuji-aica-sound PRIVATE -fno-exceptions -fno-rtti)
+
+    add_executable(maishuji-streaming-audio
+        advanced_examples/13-streaming-audio.cpp)
+    add_executable(maishuji-streaming-audio-scripted
+        advanced_examples/13-streaming-audio.cpp)
+    target_compile_definitions(maishuji-streaming-audio-scripted PRIVATE
+        MAISHUJI_AUDIO_SCRIPTED=1)
+    foreach(target maishuji-streaming-audio maishuji-streaming-audio-scripted)
+        target_link_libraries(${target} PRIVATE maishuji
+            oggvorbisplay vorbis ogg)
+        target_compile_options(${target} PRIVATE -fno-exceptions -fno-rtti)
+    endforeach()
+    kos_add_romdisk(maishuji-streaming-audio
+        "${CMAKE_CURRENT_SOURCE_DIR}/advanced_examples/assets/audio"
+        streaming_audio_live_romdisk)
+    kos_add_romdisk(maishuji-streaming-audio-scripted
+        "${CMAKE_CURRENT_SOURCE_DIR}/advanced_examples/assets/audio"
+        streaming_audio_scripted_romdisk)
+
+    add_executable(maishuji-sh4zam-compatibility
+        advanced_examples/sh4zam-compatibility.cpp)
+    add_executable(maishuji-sh4zam-transform-benchmark
+        advanced_examples/sh4zam-transform-benchmark.cpp)
+    add_executable(maishuji-sh4zam-transforms
+        advanced_examples/14-sh4zam-transforms.cpp)
+    add_executable(maishuji-sh4zam-pvr-benchmark
+        advanced_examples/15-sh4zam-pvr-benchmark.cpp)
+    foreach(target maishuji-sh4zam-compatibility maishuji-sh4zam-transform-benchmark
+            maishuji-sh4zam-transforms maishuji-sh4zam-pvr-benchmark)
+        target_link_libraries(${target} PRIVATE maishuji sh4zam)
+        target_compile_options(${target} PRIVATE -fno-exceptions -fno-rtti)
+    endforeach()
+
     add_executable(maishuji-dynamic-lighting
         advanced_examples/11-dynamic-lighting.cpp)
     foreach(target maishuji-dynamic-lighting)
@@ -236,6 +281,10 @@ if(CMAKE_SYSTEM_NAME STREQUAL "dreamcast")
     maishuji_enable_link_map(maishuji-multi-texture)
     maishuji_enable_link_map(maishuji-pvr-tile-workload)
     maishuji_enable_link_map(maishuji-frustum-culling)
+    maishuji_enable_link_map(maishuji-sh4zam-compatibility)
+    maishuji_enable_link_map(maishuji-sh4zam-transform-benchmark)
+    maishuji_enable_link_map(maishuji-sh4zam-transforms)
+    maishuji_enable_link_map(maishuji-sh4zam-pvr-benchmark)
     maishuji_enable_link_map(maishuji-dynamic-lighting)
     maishuji_enable_link_map(maishuji-controller-state)
     maishuji_enable_link_map(maishuji-controller-state-scripted)
@@ -247,6 +296,11 @@ if(CMAKE_SYSTEM_NAME STREQUAL "dreamcast")
     maishuji_enable_link_map(maishuji-controller-ports-scripted)
     maishuji_enable_link_map(maishuji-input-camera)
     maishuji_enable_link_map(maishuji-input-camera-scripted)
+    maishuji_enable_link_map(maishuji-fixed-step)
+    maishuji_enable_link_map(maishuji-fixed-step-scripted)
+    maishuji_enable_link_map(maishuji-aica-sound)
+    maishuji_enable_link_map(maishuji-streaming-audio)
+    maishuji_enable_link_map(maishuji-streaming-audio-scripted)
 else()
     add_library(maishuji STATIC
         src/pvr.cpp
@@ -273,22 +327,46 @@ else()
         "${CMAKE_CURRENT_SOURCE_DIR}/src/host")
     target_link_libraries(maishuji-input-tests PRIVATE maishuji)
 
+    add_executable(maishuji-fixed-step-tests tests/host/fixed_step_tests.cpp)
+    target_include_directories(maishuji-fixed-step-tests PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}/examples")
+
+    add_executable(maishuji-aica-tone-tests tests/host/aica_tone_tests.cpp)
+    target_include_directories(maishuji-aica-tone-tests PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}/examples")
+
+    add_executable(maishuji-streaming-audio-state-tests
+        tests/host/streaming_audio_state_tests.cpp)
+    target_include_directories(maishuji-streaming-audio-state-tests PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}/advanced_examples")
+
     add_executable(maishuji-dynamic-lighting-tests
         tests/host/dynamic_lighting_tests.cpp)
     target_link_libraries(maishuji-dynamic-lighting-tests PRIVATE maishuji)
     maishuji_use_car_assets(maishuji-dynamic-lighting-tests)
 
+    add_executable(maishuji-sh4zam-transform-tests
+        tests/host/sh4zam_transform_tests.cpp)
+    target_include_directories(maishuji-sh4zam-transform-tests PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}/advanced_examples")
+
     enable_testing()
     add_test(NAME lifecycle COMMAND maishuji-host-tests)
     add_test(NAME input COMMAND maishuji-input-tests)
+    add_test(NAME fixed-step COMMAND maishuji-fixed-step-tests)
+    add_test(NAME aica-tone COMMAND maishuji-aica-tone-tests)
+    add_test(NAME streaming-audio-state COMMAND maishuji-streaming-audio-state-tests)
     add_test(NAME dynamic-lighting COMMAND maishuji-dynamic-lighting-tests)
+    add_test(NAME sh4zam-transform COMMAND maishuji-sh4zam-transform-tests)
     add_test(NAME car-assets COMMAND "${Python3_EXECUTABLE}" -B -m unittest
         discover -s tests -p test_2cv_assets.py -v)
     add_test(NAME dynamic-lighting-frame-checker COMMAND "${Python3_EXECUTABLE}" -B
         -m unittest discover -s tests -p test_dynamic_lighting_frame.py -v)
     add_test(NAME controller-frame-checker COMMAND "${Python3_EXECUTABLE}" -B
         -m unittest discover -s tests -p test_controller_state_frame.py -v)
+    add_test(NAME streaming-audio-asset COMMAND "${Python3_EXECUTABLE}" -B
+        -m unittest discover -s tests -p test_streaming_audio_asset.py -v)
     set_tests_properties(car-assets dynamic-lighting-frame-checker
-        controller-frame-checker PROPERTIES
+        controller-frame-checker streaming-audio-asset PROPERTIES
         WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
 endif()
